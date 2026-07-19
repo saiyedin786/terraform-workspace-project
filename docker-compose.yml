@@ -1,0 +1,24 @@
+version: "3.9"
+
+services:
+
+  user-service:
+    build:
+      context: ./app/user-service
+    container_name: user-service
+    ports:
+      - "3001:3001"
+
+  product-service:
+    build:
+      context: ./app/product-service
+    container_name: product-service
+    ports:
+      - "3002:3002"
+
+  order-service:
+    build:
+      context: ./app/order-service
+    container_name: order-service
+    ports:
+      - "3003:3003"

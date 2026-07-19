@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: user-service
+  namespace: prod
+
+spec:
+  replicas: 3
+
+  strategy:
+    type: RollingUpdate
+
+    rollingUpdate:
+      maxUnavailable: 1
+      maxSurge: 1
+
+  selector:
+    matchLabels:
+      app: user-service
+
+  template:
+    metadata:
+      labels:
+        app: user-service
+
+    spec:
+      containers:
+      - name: user-service
+
+        image: 254292659362.dkr.ecr.ap-south-1.amazonaws.com/prod-user-service:a0ebd5a
+
+        imagePullPolicy: Always
+
+        ports:
+        - containerPort: 3001
+
+        envFrom:
+        - configMapRef:
+            name: microservices-config
+
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 3001
+          initialDelaySeconds: 10
+          periodSeconds: 10
+
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 3001
+          initialDelaySeconds: 20
+          periodSeconds: 20
+
+        resources:
+          requests:
+            cpu: "300m"
+            memory: "512Mi"
+
+          limits:
+            cpu: "1000m"
+            memory: "1Gi"

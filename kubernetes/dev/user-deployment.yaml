@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: user-service
+  namespace: dev
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: user-service
+
+  template:
+    metadata:
+      labels:
+        app: user-service
+
+    spec:
+      containers:
+
+      - name: user-service
+
+        image: 254292659362.dkr.ecr.ap-south-1.amazonaws.com/dev-user-service:a0ebd5a
+
+        imagePullPolicy: Always
+
+        ports:
+        - containerPort: 3001
+
+        envFrom:
+        - configMapRef:
+            name: microservices-config
+
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "128Mi"
+
+          limits:
+            cpu: "250m"
+            memory: "256Mi"

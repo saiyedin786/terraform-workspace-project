@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: user-service
+  namespace: staging
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: user-service
+
+  template:
+    metadata:
+      labels:
+        app: user-service
+
+    spec:
+      containers:
+      - name: user-service
+
+        image: 254292659362.dkr.ecr.ap-south-1.amazonaws.com/staging-user-service:a0ebd5a
+
+        imagePullPolicy: Always
+
+        ports:
+        - containerPort: 3001
+
+        envFrom:
+        - configMapRef:
+            name: microservices-config
+
+        resources:
+          requests:
+            cpu: "200m"
+            memory: "256Mi"
+
+          limits:
+            cpu: "500m"
+            memory: "512Mi"
